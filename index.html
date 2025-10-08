@@ -1,0 +1,366 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mumbai Strangers Party: Exclusive Booking</title>
+    <style>
+        :root {
+            --primary-color: #ff4081; /* Pink/Fuchsia for energy */
+            --secondary-color: #3f51b5; /* Deep Blue for trust */
+            --background-color: #1a1a2e; /* Dark background */
+            --text-color: #ffffff;
+            --fomo-color: #ff9800; /* Orange for urgency */
+            --card-background: #2a2a40;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--secondary-color);
+            padding: 20px 0;
+            text-align: center;
+            border-bottom: 5px solid var(--primary-color);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            color: var(--text-color);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            background-color: var(--card-background);
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        h2 {
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid rgba(255, 64, 129, 0.3);
+            padding-bottom: 10px;
+        }
+
+        .venue-details {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            text-align: center;
+        }
+
+        .venue-item {
+            flex-basis: 45%;
+            margin: 10px 0;
+        }
+
+        .venue-item strong {
+            display: block;
+            font-size: 1.2em;
+            color: var(--fomo-color);
+        }
+
+        /* FOMO Counter Styles */
+        .fomo-container {
+            display: flex;
+            justify-content: space-around;
+            padding: 20px 0;
+            margin-bottom: 30px;
+            border: 2px dashed var(--fomo-color);
+            border-radius: 8px;
+            background-color: rgba(255, 152, 0, 0.1);
+        }
+
+        .fomo-box {
+            text-align: center;
+            padding: 10px;
+        }
+
+        .fomo-count {
+            font-size: 3em;
+            font-weight: bold;
+            color: var(--fomo-color);
+            line-height: 1;
+        }
+
+        .fomo-text {
+            font-size: 1.1em;
+            color: var(--text-color);
+            margin-top: 5px;
+        }
+
+        .fomo-status {
+            font-size: 1.5em;
+            color: var(--primary-color);
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-top: 15px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.9; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Booking Button */
+        .cta-section {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .whatsapp-btn {
+            background-color: #25d366; /* WhatsApp Green */
+            color: var(--text-color);
+            padding: 15px 30px;
+            font-size: 1.5em;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.3s, transform 0.3s;
+            display: inline-flex;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .whatsapp-btn:hover {
+            background-color: #128c7e;
+            transform: translateY(-3px);
+        }
+
+        .whatsapp-btn i {
+            margin-right: 10px;
+            font-size: 1.8em;
+        }
+        
+        /* Rules & Prohibited Items */
+        .rules-grid {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .rules-list {
+            flex: 1;
+        }
+        
+        .rules-list ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .rules-list li {
+            background-color: rgba(255, 255, 255, 0.05);
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+        }
+
+        .allowed li::before {
+            content: "✓";
+            color: #4CAF50; /* Green checkmark */
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+        
+        .prohibited li::before {
+            content: "✖";
+            color: #F44336; /* Red cross */
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+
+        /* Payment Info */
+        .payment-info {
+            text-align: center;
+        }
+        
+        .payment-info p {
+            font-size: 1.2em;
+            margin: 10px 0;
+        }
+        
+        .payment-highlight {
+            color: var(--fomo-color);
+            font-weight: bold;
+            font-size: 1.5em;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            background-color: #111122;
+            font-size: 0.9em;
+            color: #aaa;
+        }
+        
+        /* Font Awesome for Icons (using CDN link for the sake of the single-file request) */
+        @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css');
+        
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>The Mumbai Strangers Party 🌃</h1>
+        <p style="color: #ccc;">*Connect, Vibe, and Dance with Unknowns*</p>
+    </header>
+
+    <div class="container">
+        <div class="section fomo-section">
+            <h2 style="color: var(--fomo-color);">STATUS UPDATE: Limited Seats Available!</h2>
+            <div class="fomo-container">
+                <div class="fomo-box">
+                    <div class="fomo-count" id="boys-count"></div>
+                    <div class="fomo-text">Boys Seats Remaining</div>
+                </div>
+                <div class="fomo-box">
+                    <div class="fomo-count" id="girls-count"></div>
+                    <div class="fomo-text">Girls Seats Remaining</div>
+                </div>
+            </div>
+            <p class="fomo-status" id="fomo-text">REGISTRATION OPEN - Book Now!</p>
+        </div>
+
+        <div class="section">
+            <h2>The Vibe: Event & Venue Details</h2>
+            <div class="venue-details">
+                <div class="venue-item">
+                    <strong>Location (Mumbai)</strong>
+                    <p>The Secret Lair, Lower Parel (Exact location shared post-booking for privacy and exclusivity)</p>
+                </div>
+                <div class="venue-item">
+                    <strong>Capacity</strong>
+                    <p>A balanced crowd of 60 Boys & 60 Girls (Total 120 Guests)</p>
+                </div>
+                <div class="venue-item">
+                    <strong>Date & Time</strong>
+                    <p>To be Announced on WhatsApp - Weekend Night (8:00 PM onwards)</p>
+                </div>
+                <div class="venue-item">
+                    <strong>Music & Setup</strong>
+                    <p>Live DJ | High-Octane Commercial/Bollywood | Premium Club Setup</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section payment-info">
+            <h2>Booking & Entry Process</h2>
+            <p><strong>Total Entry Fee:</strong> ₹2000 per person</p>
+            <p>
+                <span class="payment-highlight">50% Advance (₹1000)</span> to secure your spot.
+            </p>
+            <p>
+                <span class="payment-highlight">Remaining ₹1000</span> to be paid at the venue entry.
+            </p>
+            <p style="margin-top: 20px; font-style: italic;">
+                **Mandatory for all entries.** Slots are confirmed only after advance payment.
+            </p>
+
+            <div class="cta-section">
+                <a href="https://wa.me/919053775760?text=Hello%2C%20I%20want%20to%20book%20a%20slot%20for%20The%20Mumbai%20Strangers%20Party." 
+                   class="whatsapp-btn" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Book Your Slot via WhatsApp
+                </a>
+                <p style="margin-top: 10px; font-size: 0.9em;">Contact: +91 9053775760</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Event Rules & Guidelines</h2>
+            <div class="rules-grid">
+                <div class="rules-list allowed">
+                    <h3>✅ Allowed & Encouraged</h3>
+                    <ul>
+                        <li>Alcohol Service Available (Premium Brands at Club Rates).</li>
+                        <li>Formal or Smart Casual Dress Code (No shorts/slippers).</li>
+                        <li>Positive, Respectful, and Open-Minded Interaction.</li>
+                        <li>Use of Social Media (Tag us! @[YourHandle]).</li>
+                        <li>Carrying ID Proof (Mandatory for entry and age verification).</li>
+                    </ul>
+                </div>
+                <div class="rules-list prohibited">
+                    <h3>❌ Strictly Prohibited Items</h3>
+                    <ul>
+                        <li>Outside Food or Beverages, including personal Alcohol.</li>
+                        <li>Any form of illegal substance or contraband.</li>
+                        <li>Firearms, knives, or any weapons.</li>
+                        <li>Aggressive, Disruptive, or Inappropriate Behaviour.</li>
+                        <li>Smoking inside the premises (Designated area will be provided).</li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 20px; color: #aaa; font-style: italic;">
+                *Organisers reserve the right to refuse entry or remove any guest violating these guidelines.*
+            </p>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Mumbai Strangers Party Events. All Rights Reserved. | Designed for Trust and Exclusivity.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Dynamic FOMO Counter Logic ---
+            const boysCountElement = document.getElementById('boys-count');
+            const girlsCountElement = document.getElementById('girls-count');
+            const fomoTextElement = document.getElementById('fomo-text');
+            
+            // Set the dynamic available seats (2-3 for FOMO)
+            // Use Math.random for a slight variation
+            const boysAvailable = Math.floor(Math.random() * (3 - 2 + 1)) + 2; // Randomly 2 or 3
+            const girlsAvailable = Math.floor(Math.random() * (3 - 2 + 1)) + 2; // Randomly 2 or 3
+
+            boysCountElement.textContent = boysAvailable;
+            girlsCountElement.textContent = girlsAvailable;
+
+            // Update FOMO text based on availability
+            if (boysAvailable === 2 && girlsAvailable === 2) {
+                fomoTextElement.textContent = "Last 2 Seats Each! BOOK NOW before they are gone!";
+            } else if (boysAvailable > 0 || girlsAvailable > 0) {
+                fomoTextElement.textContent = "Hurry! Few Spots Left - Secure Your Entry!";
+            } else {
+                fomoTextElement.textContent = "EVENT FULL - Contact for Waitlist.";
+                // Disable button if completely full (optional, but enhances the "real" feel)
+                document.querySelector('.whatsapp-btn').style.pointerEvents = 'none';
+                document.querySelector('.whatsapp-btn').style.opacity = '0.5';
+            }
+            
+            // --- WhatsApp Link Validation (Good practice, but the link is static) ---
+            const whatsappButton = document.querySelector('.whatsapp-btn');
+            const phoneNumber = '+919053775760';
+            const message = 'Hello, I want to book a slot for The Mumbai Strangers Party.';
+            const whatsappURL = `https://wa.me/${phoneNumber.replace(/[^0-9+]/g, '')}?text=${encodeURIComponent(message)}`;
+            
+            whatsappButton.href = whatsappURL;
+        });
+    </script>
+</body>
+</html>
+
